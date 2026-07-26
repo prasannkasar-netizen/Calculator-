@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator</title>
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:#dbeafe;font-family:Arial}
+.calc{background:#1f2937;padding:18px;border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+h2{text-align:center;color:#fff;margin:0 0 12px}
+#d{width:272px;height:55px;font-size:28px;text-align:right;padding:0 12px;border-radius:10px;border:none;outline:none}
+button{width:62px;height:62px;margin:3px;border-radius:14px;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:22px;cursor:pointer;transition:.12s;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.93) translateY(2px);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.num{background:#4b5563}.op{background:#2563eb}.clr{background:#dc2626}.bk{background:#f59e0b}.eq{background:#16a34a}.sq{background:#8b5cf6}.zero{width:129px}
+</style></head><body><div class="calc"><h2>🧮 Calculator</h2>
+<input id="d" value="0">
+<br><button class="clr" onclick="clr()">C</button><button class="bk" onclick="bk()">⌫</button><button class="sq" onclick="sq()">√</button><button class="op" onclick="add('/')">÷</button><br>
+<button class="num" onclick="add('7')">7</button><button class="num" onclick="add('8')">8</button><button class="num" onclick="add('9')">9</button><button class="op" onclick="add('*')">×</button><br>
+<button class="num" onclick="add('4')">4</button><button class="num" onclick="add('5')">5</button><button class="num" onclick="add('6')">6</button><button class="op" onclick="add('-')">−</button><br>
+<button class="num" onclick="add('1')">1</button><button class="num" onclick="add('2')">2</button><button class="num" onclick="add('3')">3</button><button class="op" onclick="add('+')">+</button><br>
+<button class="num zero" onclick="add('0')">0</button><button class="num" onclick="add('.')">.</button><button class="eq" onclick="calc()">=</button>
+</div>
+<script>
+let d=document.getElementById('d');
+d.focus();
+function add(v){if(d.value==='0'||d.value==='Error')d.value=v;else d.value+=v;}
+function clr(){d.value='0';}
+function bk(){d.value=d.value.length>1?d.value.slice(0,-1):'0';}
+function sq(){try{d.value=Math.sqrt(eval(d.value));}catch{d.value='Error';}}
+function calc(){try{d.value=eval(d.value);}catch{d.value='Error';}}
+</script></body></html>
